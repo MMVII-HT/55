@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bem-vindo ao Mundo Matemágico</title>
+   <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+      background: #bfe6b0;
+    }
+
+    .slider {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      height: 100vh;
+      width: 100vw;
+      scroll-behavior: smooth;
+    }
+
+    section {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      background-color: #bfe6b0;
+    }
+
+    /* 🌟 Primeira página: imagem de fundo total */
+    #intro {
+      position: relative;
+      background: #bfe6b0;
+    }
+
+    #intro img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    /* Botão START INTERATIVO — agora no canto direito */
+    .start-button {
+      position: absolute;
+      bottom: 50px;
+      right: 80px;
+      background: #d2f8c0;
+      color: #243c63;
+      font-size: 1.6em;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      padding: 18px 36px;
+      cursor: pointer;
+      transition: 0.3s;
+      animation: pulse 2s infinite;
+      z-index: 2;
+      box-shadow: 0 0 20px rgba(36, 60, 99, 0.4);
+    }
+
+    .start-button:hover {
+      transform: scale(1.1);
+      background: #b9e9a9;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(210,248,192,0.5); }
+      70% { box-shadow: 0 0 0 25px rgba(210,248,192,0); }
+      100% { box-shadow: 0 0 0 0 rgba(210,248,192,0); }
+    }
+
+    /* Outras páginas */
+    .balanced-image {
+      max-width: 95vw;
+      max-height: 90vh;
+      object-fit: contain;
+      display: block;
+      margin: auto;
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.4);
+      background-color: #bfe6b0;
+    }
+
+    /* Botões de navegação ◀ ▶ */
+    .nav {
+      position: fixed;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+      z-index: 10;
+    }
+
+    .nav button {
+      background: rgba(0,0,0,0.4);
+      border: none;
+      color: #fff;
+      margin: 0 5px;
+      font-size: 1.2em;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .nav button:hover {
+      background: rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="slider" id="slider">
+
+    <!-- 🌟 Página inicial -->
+    <section id="intro">
+      <img src="img/bem.jpg" alt="Bem-vindo ao Mundo Matemágico">
+      <button class="start-button" onclick="nextSlide()">START INTERATIVO</button>
+    </section>
+
+    <!-- Pitágoras -->
+    <section>
+      <img src="img/p1.jpg" alt="Pitágoras" class="balanced-image">
+    </section>
+
+    <!-- Imagem 2 -->
+    <section>
+      <img src="img/2.jpg" alt="Imagem 2" class="balanced-image">
+    </section>
+
+    <!-- Imagem 3 -->
+    <section>
+      <img src="img/3.jpg" alt="Imagem 3" class="balanced-image">
+    </section>
+
+    <!-- Imagem 5 -->
+    <section>
+      <img src="img/5.jpg" alt="Imagem 5" class="balanced-image">
+    </section>
+
+  </div>
+
+  <!-- Navegação -->
+  <div class="nav">
+    <button onclick="prevSlide()">◀</button>
+    <button onclick="nextSlide()">▶</button>
+  </div>
+
+  <script>
+    const slider = document.getElementById('slider');
+    function nextSlide() {
+      slider.scrollBy({ left: window.innerWidth, behavior: 'smooth' });
+    }
+    function prevSlide() {
+      slider.scrollBy({ left: -window.innerWidth, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
